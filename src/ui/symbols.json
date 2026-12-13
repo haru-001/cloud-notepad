@@ -1,0 +1,190 @@
+{
+  "zh": [
+    {
+      "ch": "✅",
+      "name": "完成"
+    },
+    {
+      "ch": "❌",
+      "name": "否 / 取消"
+    },
+    {
+      "ch": "⚠️",
+      "name": "注意"
+    },
+    {
+      "ch": "💡",
+      "name": "想法"
+    },
+    {
+      "ch": "🔴",
+      "name": "重点"
+    },
+    {
+      "ch": "🟠",
+      "name": "较重要"
+    },
+    {
+      "ch": "🟡",
+      "name": "进行中"
+    },
+    {
+      "ch": "🟢",
+      "name": "正常 / 通过"
+    },
+    {
+      "ch": "🔵",
+      "name": "信息"
+    },
+    {
+      "ch": "🟣",
+      "name": "其他"
+    },
+    {
+      "ch": "⭐",
+      "name": "收藏"
+    },
+    {
+      "ch": "📌",
+      "name": "置顶"
+    },
+    {
+      "ch": "🔥",
+      "name": "紧急"
+    },
+    {
+      "ch": "🎯",
+      "name": "目标"
+    },
+    {
+      "ch": "📝",
+      "name": "笔记"
+    },
+    {
+      "ch": "⏰",
+      "name": "截止"
+    },
+    {
+      "ch": "❓",
+      "name": "疑问"
+    },
+    {
+      "ch": "❗",
+      "name": "强调"
+    },
+    {
+      "ch": "👉",
+      "name": "指向"
+    },
+    {
+      "ch": "🚧",
+      "name": "施工中"
+    },
+    {
+      "ch": "🎉",
+      "name": "完成庆祝"
+    },
+    {
+      "ch": "🔗",
+      "name": "链接"
+    },
+    {
+      "ch": "📅",
+      "name": "日期"
+    }
+  ],
+  "en": [
+    {
+      "ch": "✅",
+      "name": "Done"
+    },
+    {
+      "ch": "❌",
+      "name": "No / cancelled"
+    },
+    {
+      "ch": "⚠️",
+      "name": "Warning"
+    },
+    {
+      "ch": "💡",
+      "name": "Idea"
+    },
+    {
+      "ch": "🔴",
+      "name": "Important"
+    },
+    {
+      "ch": "🟠",
+      "name": "High"
+    },
+    {
+      "ch": "🟡",
+      "name": "In progress"
+    },
+    {
+      "ch": "🟢",
+      "name": "OK / passed"
+    },
+    {
+      "ch": "🔵",
+      "name": "Info"
+    },
+    {
+      "ch": "🟣",
+      "name": "Other"
+    },
+    {
+      "ch": "⭐",
+      "name": "Star"
+    },
+    {
+      "ch": "📌",
+      "name": "Pin"
+    },
+    {
+      "ch": "🔥",
+      "name": "Urgent"
+    },
+    {
+      "ch": "🎯",
+      "name": "Goal"
+    },
+    {
+      "ch": "📝",
+      "name": "Note"
+    },
+    {
+      "ch": "⏰",
+      "name": "Deadline"
+    },
+    {
+      "ch": "❓",
+      "name": "Question"
+    },
+    {
+      "ch": "❗",
+      "name": "Emphasis"
+    },
+    {
+      "ch": "👉",
+      "name": "Pointer"
+    },
+    {
+      "ch": "🚧",
+      "name": "WIP"
+    },
+    {
+      "ch": "🎉",
+      "name": "Celebrate"
+    },
+    {
+      "ch": "🔗",
+      "name": "Link"
+    },
+    {
+      "ch": "📅",
+      "name": "Date"
+    }
+  ]
+}

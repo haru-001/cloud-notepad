@@ -1,0 +1,90 @@
+{
+  "zh": [
+    {
+      "id": "todo",
+      "name": "待办清单",
+      "desc": "选中：每行变成一个待办",
+      "body": "- [ ] 事项一\n- [ ] 事项二\n- [ ] 事项三"
+    },
+    {
+      "id": "list",
+      "name": "标题 + 要点",
+      "desc": "选中：首行做标题，其余变列表",
+      "body": "## 标题\n\n- 要点一\n- 要点二"
+    },
+    {
+      "id": "table",
+      "name": "表格",
+      "desc": "选中：按 Tab / 逗号 / 空格分列，首行做表头",
+      "body": "| 名称 | 数量 | 备注 |\n| --- | --- | --- |\n| 苹果 | 3 |  |"
+    },
+    {
+      "id": "tip",
+      "name": "提示框",
+      "desc": "选中：变成 💡 引用提示",
+      "body": "> 💡 提示："
+    },
+    {
+      "id": "code",
+      "name": "代码块",
+      "desc": "选中：包进代码块",
+      "body": "```\n\n```"
+    },
+    {
+      "id": "meeting",
+      "name": "会议记录",
+      "desc": "选中：放进讨论要点并编号",
+      "body": "# 会议记录\n\n**时间：** \n**参会人：** \n\n## 讨论要点\n\n1. \n\n## 行动项\n\n- [ ] "
+    },
+    {
+      "id": "cheat",
+      "name": "语法速览",
+      "desc": "常用写法一页看完（仅插入）",
+      "body": "# 一级标题\n\n## 二级标题\n\n普通段落，支持 **加粗**、*斜体*、~~删除线~~ 和 `行内代码`。\n\n> 引用：适合放提示或摘录。\n\n- 无序列表\n- 第二项\n  - 缩进两个空格是子项\n\n1. 有序列表\n2. 第二步\n\n- [x] 已完成的待办\n- [ ] 未完成的待办\n\n[链接文字](https://example.com)\n\n| 名称 | 数量 | 备注 |\n| --- | :---: | --- |\n| 苹果 | 3 | 居中对齐 |\n| 香蕉 | 5 | |\n\n```js\nfunction hello(name) {\n  return 'Hello, ' + name;\n}\n```\n\n---\n\n分割线上面是正文，下面可以写脚注。"
+    }
+  ],
+  "en": [
+    {
+      "id": "todo",
+      "name": "To-do list",
+      "desc": "Selected: each line becomes a task",
+      "body": "- [ ] Task one\n- [ ] Task two\n- [ ] Task three"
+    },
+    {
+      "id": "list",
+      "name": "Heading + points",
+      "desc": "Selected: first line heading, rest a list",
+      "body": "## Heading\n\n- Point one\n- Point two"
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "desc": "Selected: split by tab / comma / space",
+      "body": "| Name | Qty | Note |\n| --- | --- | --- |\n| Apple | 3 |  |"
+    },
+    {
+      "id": "tip",
+      "name": "Tip box",
+      "desc": "Selected: turn into a 💡 callout",
+      "body": "> 💡 Tip: "
+    },
+    {
+      "id": "code",
+      "name": "Code block",
+      "desc": "Selected: wrap in a code block",
+      "body": "```\n\n```"
+    },
+    {
+      "id": "meeting",
+      "name": "Meeting notes",
+      "desc": "Selected: numbered discussion points",
+      "body": "# Meeting notes\n\n**When:** \n**Who:** \n\n## Discussion\n\n1. \n\n## Action items\n\n- [ ] "
+    },
+    {
+      "id": "cheat",
+      "name": "Cheat sheet",
+      "desc": "All common syntax (insert only)",
+      "body": "# Heading 1\n\n## Heading 2\n\nA paragraph with **bold**, *italic*, ~~strike~~ and `inline code`.\n\n> A blockquote for notes or excerpts.\n\n- Bullet list\n- Second item\n  - Indent two spaces for a sub-item\n\n1. Numbered list\n2. Step two\n\n- [x] Done task\n- [ ] Open task\n\n[Link text](https://example.com)\n\n| Name | Qty | Note |\n| --- | :---: | --- |\n| Apple | 3 | centered |\n| Banana | 5 | |\n\n```js\nfunction hello(name) {\n  return 'Hello, ' + name;\n}\n```\n\n---"
+    }
+  ]
+}

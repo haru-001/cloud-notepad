@@ -1,66 +1,27 @@
-# ☁ Serverless Cloud Notepad
+# Cloud Notepad — D1 版（整理后的源码）
 
-[![cloudflare workers](https://badgen.net/badge/a/Cloudflare%20Workers/orange?icon=https%3A%2F%2Fworkers.cloudflare.com%2Fresources%2Flogo%2Flogo.svg&label=)](https://workers.cloudflare.com/)
-![example workflow](https://github.com/s0urcelab/serverless-cloud-notepad/actions/workflows/deploy.yml/badge.svg)
-[![jsdelivr](https://img.shields.io/badge/jsdelivr-cdn-brightgreen)](https://www.jsdelivr.com/)
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/dotzero/pad/blob/master/LICENSE)
+部署用的还是**一个文件**：`dist/worker.js`，直接粘到 Cloudflare Worker 编辑器里即可（绑定名不变：`DB` = D1，`NOTES` / `SHARE` = KV，变量 `SCN_SALT`、`SCN_SECRET`，可选 `SCN_GUARD_PW`、`ADMIN_KEY`）。
 
-English | [简体中文](./README-zh_CN.md)
+## 目录
+| 文件 | 内容 |
+| --- | --- |
+| `src/app.js` | 服务器端：页面模板、存储层（D1/KV）、历史版本、后台 API、路由 |
+| `src/_vendor.js` | 打包进来的第三方库（dayjs、cookie、jwt、itty-router），一般不用动 |
+| `src/ui/ui.js` | 编辑页的全部前端功能（原来那行 14 万字的字符串） |
+| `src/ui/ui.css` | 编辑页样式 |
+| `src/ui/admin.html` | `/haru` 后台页面 |
+| `src/ui/text.json` | 界面文字（中/英） |
+| `src/ui/toolbar.json` `starter.json` `topbar-actions.json` | 工具栏、空白模板、顶栏按钮的 HTML |
+| `src/ui/examples.json` `symbols.json` | 模板示例、彩色符号 |
+| `build.mjs` | 把上面拼成 `dist/worker.js` |
 
-Build for recording text or sharing between friends.
+## 修改流程
+1. 改 `src/` 里对应的文件（不用再手动转义 JSON 字符串）
+2. `node build.mjs`
+3. 把 `dist/worker.js` 粘贴部署
 
-Powered by Cloudflare Workers、KV & Github Actions, Easy to deploy privately.
-
-## ✨ Features
-
-- ✏ No login/register required, start writing right away.
-- 💾 Auto saving.
-- ❌ No backend/server or database required.
-- ⚡ High available & High performance in worldwide.
-- 📦 One-click deployment for your own site.
-- 🌍 i18n support for pathname.
-
-## 🔨 Usage
-
-- Enter `/` root path will generate a new note with random path.
-
-- Enter `/any-custom-name-you-like` view/edit custom note.
-
-Try it out! [https://note.src.moe/example](https://note.src.moe/example)
-
-> [!NOTE]
-> According to Cloudflare's [free policy](https://developers.cloudflare.com/kv/platform/limits/), KV has a daily limit of 1,000 write/delete operations. It is highly recommended to deploy your own.
-
-## 💻 Compatibility
-
-- Modern browsers (both PC & Mobile)
-
-## 📦 Deployment
-
-- Create your Cloudflare API token in [here](https://dash.cloudflare.com/profile/api-tokens), choose `Cloudflare Workers Template` to complete create.
-- Fork this repository and add 3 Secret in `Settings -> Secrets and variables -> Actions`:
-```bash
-CLOUDFLARE_API_TOKEN # your Cloudflare API token
-
-SCN_SALT # whatever you like(for security reason)
-
-SCN_SECRET # whatever you like(for security reason)
-```
-- Go to Actions tab, run `Deploy cloud-notepad` workflow.
-- After a while, you will see the deployment-url in Annotations.
-- CNAME deployment-url to your domain if you like.(optional)
-
-## 👀 Roadmap
-
-- [x] ~~password protection.~~
-- [x] ~~support URL/Image (Markdown mode).~~
-- [x] ~~read only mode (share link).~~
-- [x] ~~show last modify date.~~
-
-## ☕ Donate
-
-maybe, buy me a coffee?
-
-<a href="https://www.buymeacoffee.com/s0urce" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/yellow_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
-
-[https://src.moe/donate](https://src.moe/donate)
+## 这一版相对 1.js 的改动
+- 新增：Alt+1~6 设为 1~6 级标题（同级再按取消，可多行）
+- 新增：顶栏「导出」按钮（Markdown 笔记 .md，普通笔记 .txt）
+- 新增：设置/修改密码、打开加密笔记改用页面内弹窗，不再用浏览器 prompt；设密码后自动登录，不会出现「保存失败，请刷新」
+- 省 D1 rows_read：后台统计合并扫描、列表按修改时间走索引、历史版本数只统计当前页、切回后台标签页不再整体刷新、搜索防抖加长
