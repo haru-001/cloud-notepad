@@ -1,22 +1,30 @@
 {
-  "name": "serverless-cloud-notepad",
-  "version": "1.0.0",
-  "author": "s0urce",
-  "license": "MIT",
-  "devDependencies": {
-    "wrangler": "^4.0.0"
-  },
+  "name": "cloud-notepad",
+  "version": "5.0.0",
   "private": true,
+  "description": "Cloudflare Workers + D1 云笔记",
   "scripts": {
-    "build:assets": "node scripts/build-assets.mjs",
-    "start": "node scripts/build-assets.mjs && wrangler dev",
-    "deploy": "node scripts/build-assets.mjs && wrangler deploy"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute DB --remote --file=./schema.sql"
   },
-  "dependencies": {
-    "@tsndr/cloudflare-worker-jwt": "1.1.7",
-    "cookie": "0.5.0",
-    "dayjs": "1.11.2",
-    "itty-router": "2.6.1",
-    "js-cookie": "3.0.1"
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "D1 数据库，存全部笔记和历史版本。"
+      },
+      "SCN_SALT": {
+        "description": "密码加盐。**更新现有 Worker 时必须和原来的值完全一样**，否则已设密码的笔记打不开。新部署填一串随机字符。"
+      },
+      "SCN_SECRET": {
+        "description": "密码笔记登录用的签名密钥，填一串随机字符，例如 `openssl rand -hex 32` 的结果。"
+      },
+      "ADMIN_KEY": {
+        "description": "后台 /haru 的登录密钥；不填就用 SCN_SECRET。"
+      }
+    }
   }
 }

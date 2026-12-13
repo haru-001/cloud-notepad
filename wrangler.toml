@@ -1,8 +1,16 @@
+# Cloud Notepad（D1 版）
+# name 改成你现在那个 Worker 的名字，这样部署会直接更新它，自定义域名不用重新绑定
 name = "cloud-notepad"
-main = "src/index.js"
-compatibility_date = "2022-05-13"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+# 保留你在 Cloudflare 后台手动填写的变量，部署时不覆盖
+keep_vars = true
 
-kv_namespaces = [
-  { binding = "NOTES", id = "8472216fdea84a368f76c8da0edc5e1c" },
-  { binding = "SHARE", id = "c06eea00798e4845a9a37fb35aabc521" }
-]
+[[d1_databases]]
+binding = "DB"                     # 代码里用的名字，不要改
+database_name = "cloud-notepad"
+# 已有数据库：填上它的 ID（D1 页面里能看到）；新建：删掉这一行，首次部署会自动创建
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[observability]
+enabled = true

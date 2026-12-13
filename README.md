@@ -1,27 +1,56 @@
-# Cloud Notepad — D1 版（整理后的源码）
+# Cloud Notepad（Cloudflare Workers + D1）
 
-部署用的还是**一个文件**：`dist/worker.js`，直接粘到 Cloudflare Worker 编辑器里即可（绑定名不变：`DB` = D1，`NOTES` / `SHARE` = KV，变量 `SCN_SALT`、`SCN_SECRET`，可选 `SCN_GUARD_PW`、`ADMIN_KEY`）。
+打开任意网址就是一页笔记，自动保存到 Cloudflare D1。
 
-## 目录
-| 文件 | 内容 |
-| --- | --- |
-| `src/app.js` | 服务器端：页面模板、存储层（D1/KV）、历史版本、后台 API、路由 |
-| `src/_vendor.js` | 打包进来的第三方库（dayjs、cookie、jwt、itty-router），一般不用动 |
-| `src/ui/ui.js` | 编辑页的全部前端功能（原来那行 14 万字的字符串） |
-| `src/ui/ui.css` | 编辑页样式 |
-| `src/ui/admin.html` | `/haru` 后台页面 |
-| `src/ui/text.json` | 界面文字（中/英） |
-| `src/ui/toolbar.json` `starter.json` `topbar-actions.json` | 工具栏、空白模板、顶栏按钮的 HTML |
-| `src/ui/examples.json` `symbols.json` | 模板示例、彩色符号 |
-| `build.mjs` | 把上面拼成 `dist/worker.js` |
+- 序号、格式刷、彩色符号、插入链接（自动获取网页名称）
+- Alt+1 ~ Alt+6 设为一~六级标题，Alt+0 取消标题；再按一次同级别也会取消
+- 历史版本、密码笔记、Markdown 预览
+- 后台 `/haru`：搜索、排序、重命名、回收站、清除密码、下载备份、近 7 天写入
 
-## 修改流程
-1. 改 `src/` 里对应的文件（不用再手动转义 JSON 字符串）
-2. `node build.mjs`
-3. 把 `dist/worker.js` 粘贴部署
+## 部署前准备
 
-## 这一版相对 1.js 的改动
-- 新增：Alt+1~6 设为 1~6 级标题（同级再按取消，可多行）
-- 新增：顶栏「导出」按钮（Markdown 笔记 .md，普通笔记 .txt）
-- 新增：设置/修改密码、打开加密笔记改用页面内弹窗，不再用浏览器 prompt；设密码后自动登录，不会出现「保存失败，请刷新」
-- 省 D1 rows_read：后台统计合并扫描、列表按修改时间走索引、历史版本数只统计当前页、切回后台标签页不再整体刷新、搜索防抖加长
+1. Cloudflare 后台 → 存储和数据库 → D1 → 新建数据库（已经有就跳过），记下数据库 ID。
+2. 修改 `wrangler.toml`：
+   - `name`：改成你现在 Worker 的名字（新部署可以随便起）。
+   - `database_id`：填你的 D1 数据库 ID。全新部署可以删掉这一行，首次部署会自动创建数据库。
+3. 表结构不用手动建，Worker 第一次访问时会自动创建。（想手动建：`npm run db:init`）
+
+## 方式一：Cloudflare 连接 GitHub（推荐）
+
+1. 把这个文件夹推到你自己的 GitHub 仓库（可以设为私有）。
+2. Cloudflare 后台 → Workers 和 Pages → 创建 → 导入存储库，选这个仓库。
+   - 如果是更新现有 Worker：进入该 Worker → 设置 → 构建 → 连接 Git 仓库。
+3. 部署命令保持 `npx wrangler deploy`，构建命令留空。
+4. Worker → 设置 → 变量和机密，确认有这几个（更新现有 Worker 时原来的会保留，不用动）：
+   - `SCN_SALT`：密码加盐。**必须和原来的值完全一样**，否则设过密码的笔记会打不开
+   - `SCN_SECRET`：一串随机字符（密码笔记登录用）
+   - `ADMIN_KEY`：后台登录密钥（不填就用 SCN_SECRET）
+5. 之后每次推送到 main 分支都会自动部署。
+
+## 方式二：GitHub Actions
+
+1. GitHub 仓库 → Settings → Secrets and variables → Actions：
+   - Secrets：`CLOUDFLARE_API_TOKEN`（权限选「编辑 Cloudflare Workers」模板，再加 D1 编辑）、`CLOUDFLARE_ACCOUNT_ID`
+   - Variables：`USE_GH_ACTIONS` = `true`
+2. 推送到 main 即自动部署。`SCN_SALT`、`SCN_SECRET`、`ADMIN_KEY` 仍在 Cloudflare 后台设置。
+
+两种方式选一种就行，同时开会重复部署。
+
+## 本地调试
+
+```bash
+npm install
+cp .dev.vars.example .dev.vars
+npm run dev
+```
+
+## 额度说明（免费版）
+
+- D1 每天：写入 10 万行、读取 500 万行，UTC 0 点（北京时间 8 点）重置。
+- 页面底部显示今日写入量，超过 90% 会暂停自动保存（手动保存仍可用）。
+- 后台统计里的「历史版本」数量缓存 1 小时，点刷新按钮才重新统计。
+
+## 注意
+
+- 已经从 KV 迁移到 D1 的数据都在 D1 里；没绑定 D1 时会退回读写 KV（绑定名 `NOTES`）。
+- 部署后访问 `/haru` 进入后台。
