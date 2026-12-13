@@ -5,7 +5,7 @@
 [![jsdelivr](https://img.shields.io/badge/jsdelivr-cdn-brightgreen)](https://www.jsdelivr.com/)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/dotzero/pad/blob/master/LICENSE)
 
-[English](./README.md) | 简体中文
+[English](./README.md) | 简体 中文
 
 你可以记录文字，与朋友们分享，或者跨设备同步。
 
