@@ -1,0 +1,8 @@
+name = "cloud-notepad"
+main = "src/index.js"
+compatibility_date = "2022-05-13"
+
+kv_namespaces = [
+  { binding = "NOTES", id = "8472216fdea84a368f76c8da0edc5e1c" },
+  { binding = "SHARE", id = "c06eea00798e4845a9a37fb35aabc521" }
+]

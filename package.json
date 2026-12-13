@@ -1,0 +1,22 @@
+{
+  "name": "serverless-cloud-notepad",
+  "version": "1.0.0",
+  "author": "s0urce",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "private": true,
+  "scripts": {
+    "build:assets": "node scripts/build-assets.mjs",
+    "start": "node scripts/build-assets.mjs && wrangler dev",
+    "deploy": "node scripts/build-assets.mjs && wrangler deploy"
+  },
+  "dependencies": {
+    "@tsndr/cloudflare-worker-jwt": "1.1.7",
+    "cookie": "0.5.0",
+    "dayjs": "1.11.2",
+    "itty-router": "2.6.1",
+    "js-cookie": "3.0.1"
+  }
+}
